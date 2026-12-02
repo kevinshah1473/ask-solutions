@@ -75,6 +75,9 @@ function initMobileMenu() {
   menuBtn.addEventListener('click', openMenu);
   if (closeBtn) closeBtn.addEventListener('click', closeMenu);
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
+  mobileNav.addEventListener('click', (e) => {
+    if (e.target === mobileNav) closeMenu();
+  });
 
   // Close on Esc key
   window.addEventListener('keydown', (e) => {

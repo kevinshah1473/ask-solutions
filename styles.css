@@ -460,8 +460,13 @@ input[type="range"]::-moz-range-thumb {
 /* ============================================================ */
 /* HEADER NAVIGATION: Strict Single-Line Desktop Bar Enforcement */
 /* ============================================================ */
+@media (min-width: 1280px) {
+  header nav {
+    display: flex;
+  }
+}
+
 header nav {
-  display: flex;
   flex-wrap: nowrap !important;
   flex-shrink: 0 !important;
 }
