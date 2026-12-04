@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -302,10 +302,10 @@
             </ul>
           </div>
           <div class="grid grid-cols-2 gap-2 mt-2">
-            <button onclick="scrollToCalculator('sip-calc')" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20">
+            <a href="calculators.html#sip-calc" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20">
               <i class="fa-solid fa-calculator"></i>
               <span>Calculate SIP</span>
-            </button>
+            </a>
             <button class="open-consultation-modal py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition flex items-center justify-center gap-1.5 border border-blue-200" data-service="Mutual Fund / S.I.P">
               <i class="fa-solid fa-calendar-check"></i>
               <span>Consultation</span>
@@ -369,10 +369,10 @@
             </ul>
           </div>
           <div class="grid grid-cols-2 gap-2 mt-2">
-            <button onclick="scrollToCalculator('retire-calc')" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-500/20">
+            <a href="calculators.html#retire-calc" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-500/20">
               <i class="fa-solid fa-calculator"></i>
               <span>Retirement Calc</span>
-            </button>
+            </a>
             <button class="open-consultation-modal py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition flex items-center justify-center gap-1.5 border border-indigo-200" data-service="Life Insurance">
               <i class="fa-solid fa-calendar-check"></i>
               <span>Plan Policy</span>
@@ -407,10 +407,10 @@
             </ul>
           </div>
           <div class="grid grid-cols-2 gap-2 mt-2">
-            <button onclick="scrollToCalculator('hlv-calc')" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20">
+            <a href="calculators.html#hlv-calc" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20">
               <i class="fa-solid fa-calculator"></i>
               <span>HLV Cover Calc</span>
-            </button>
+            </a>
             <button class="open-consultation-modal py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition flex items-center justify-center gap-1.5 border border-blue-200" data-service="Term Insurance">
               <i class="fa-solid fa-calendar-check"></i>
               <span>Get Cover</span>
@@ -680,338 +680,6 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- INTERACTIVE FINANCIAL CALCULATORS SUITE (On-Demand Modal) -->
-  <!-- ============================================================ -->
-  <section id="product-calculators" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 overflow-y-auto p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
-    <div class="min-h-full flex items-start sm:items-center justify-center py-4 sm:py-6">
-      <div class="relative w-full max-w-6xl bg-slate-50 bg-dot-pattern rounded-3xl border border-slate-200 shadow-2xl p-5 sm:p-8 lg:p-10">
-        <button id="close-product-calculators" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 shadow-sm flex items-center justify-center transition z-10" aria-label="Close Calculator">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-        
-        <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-10 pr-8 sm:pr-0">
-          <span class="text-blue-700 font-extrabold text-xs uppercase tracking-widest bg-blue-50 px-4 py-1.5 rounded-full border border-blue-200">
-            Interactive Product Calculators
-          </span>
-          <h2 id="calc-modal-title" class="font-heading font-extrabold text-2xl sm:text-4xl text-brand-navy mt-4 mb-3 tracking-tight">
-            Calculate Your Returns & Protection Needs
-          </h2>
-          <p class="text-slate-600 text-xs sm:text-base">
-            Test investment scenarios, calculate compound SIP/Lumpsum returns, estimate required term cover, and forecast your retirement corpus.
-          </p>
-        </div>
-
-      <!-- Calculator Tab Navigation -->
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
-        <button class="calc-tab-btn px-4 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-blue-600 text-white shadow-md shadow-blue-500/20 flex items-center gap-2" data-tab="sip-calc">
-          <i class="fa-solid fa-chart-line text-sm"></i>
-          <span>SIP Compounding</span>
-        </button>
-        <button class="calc-tab-btn px-4 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2" data-tab="lump-calc">
-          <i class="fa-solid fa-sack-dollar text-sm"></i>
-          <span>Lumpsum Growth</span>
-        </button>
-        <button class="calc-tab-btn px-4 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2" data-tab="hlv-calc">
-          <i class="fa-solid fa-shield-halved text-sm"></i>
-          <span>Term Cover (HLV)</span>
-        </button>
-        <button class="calc-tab-btn px-4 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2" data-tab="retire-calc">
-          <i class="fa-solid fa-person-cane text-sm"></i>
-          <span>Retirement Corpus</span>
-        </button>
-      </div>
-
-      <!-- Main Calculator Card Container -->
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl">
-
-        <!-- CALCULATOR 1: SIP CALCULATOR -->
-        <div id="sip-calc" class="calc-panel">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <!-- Sliders Left (7 Cols) -->
-            <div class="lg:col-span-7 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-6">
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Monthly Investment (₹)</label>
-                  <span id="sip-amount-val" class="font-heading font-black text-blue-600 text-lg sm:text-xl">₹10,000</span>
-                </div>
-                <input type="range" id="sip-amount" min="500" max="200000" step="500" value="10000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-                  <span>₹500</span>
-                  <span>₹1 Lakh</span>
-                  <span>₹2 Lakh</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Expected Return Rate (% p.a.)</label>
-                  <span id="sip-rate-val" class="font-heading font-black text-sky-600 text-lg sm:text-xl">12%</span>
-                </div>
-                <input type="range" id="sip-rate" min="5" max="25" step="0.5" value="12" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-                  <span>5% (Conservative)</span>
-                  <span>12% (Balanced)</span>
-                  <span>25% (Aggressive)</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Time Horizon (Years)</label>
-                  <span id="sip-years-val" class="font-heading font-black text-indigo-600 text-lg sm:text-xl">15 Years</span>
-                </div>
-                <input type="range" id="sip-years" min="1" max="35" step="1" value="15" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-                  <span>1 Year</span>
-                  <span>15 Years</span>
-                  <span>35 Years</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Output Card Right (5 Cols) -->
-            <div class="lg:col-span-5 bg-gradient-to-br from-brand-navy to-slate-900 text-white p-7 sm:p-9 rounded-3xl border border-blue-900 shadow-2xl space-y-6">
-              <h3 class="font-heading font-extrabold text-lg text-white border-b border-slate-800 pb-3">Projected Maturity Valuation</h3>
-              
-              <div class="space-y-4 text-xs sm:text-sm">
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Total Invested Amount:</span>
-                  <span id="sip-invested" class="font-bold text-white text-base">₹18,00,000</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Estimated Wealth Gain:</span>
-                  <span id="sip-gain" class="font-bold text-sky-400 text-base">₹32,45,760</span>
-                </div>
-                <div class="flex justify-between items-center pt-3 border-t border-slate-800">
-                  <span class="font-bold text-slate-200">Expected Total Value:</span>
-                  <span id="sip-total" class="font-heading font-black text-2xl text-sky-300">₹50,45,760</span>
-                </div>
-              </div>
-
-              <div class="w-48 h-48 mx-auto relative pt-2">
-                <canvas id="sip-chart"></canvas>
-              </div>
-
-              <button class="open-consultation-modal w-full py-3.5 rounded-xl btn-shimmer text-white font-extrabold text-xs shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2" data-service="Mutual Fund / S.I.P">
-                <i class="fa-solid fa-calendar-check text-base"></i>
-                <span>Start This SIP With Kevin Shah</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CALCULATOR 2: LUMPSUM CALCULATOR -->
-        <div id="lump-calc" class="calc-panel hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div class="lg:col-span-7 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-6">
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Total Lumpsum Investment (₹)</label>
-                  <span id="lump-amount-val" class="font-heading font-black text-blue-600 text-lg sm:text-xl">₹5,00,000</span>
-                </div>
-                <input type="range" id="lump-amount" min="10000" max="5000000" step="10000" value="500000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-                  <span>₹10,000</span>
-                  <span>₹25 Lakh</span>
-                  <span>₹50 Lakh</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Expected Return Rate (% p.a.)</label>
-                  <span id="lump-rate-val" class="font-heading font-black text-sky-600 text-lg sm:text-xl">12%</span>
-                </div>
-                <input type="range" id="lump-rate" min="5" max="25" step="0.5" value="12" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-                  <span>5%</span>
-                  <span>12%</span>
-                  <span>25%</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Time Horizon (Years)</label>
-                  <span id="lump-years-val" class="font-heading font-black text-indigo-600 text-lg sm:text-xl">10 Years</span>
-                </div>
-                <input type="range" id="lump-years" min="1" max="30" step="1" value="10" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-                  <span>1 Year</span>
-                  <span>10 Years</span>
-                  <span>30 Years</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 bg-gradient-to-br from-brand-navy to-slate-900 text-white p-7 sm:p-9 rounded-3xl border border-blue-900 shadow-2xl space-y-6">
-              <h3 class="font-heading font-extrabold text-lg text-white border-b border-slate-800 pb-3">Projected Lumpsum Growth</h3>
-              
-              <div class="space-y-4 text-xs sm:text-sm">
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Initial Principal:</span>
-                  <span id="lump-invested" class="font-bold text-white text-base">₹5,00,000</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Estimated Capital Gain:</span>
-                  <span id="lump-gain" class="font-bold text-sky-400 text-base">₹10,52,924</span>
-                </div>
-                <div class="flex justify-between items-center pt-3 border-t border-slate-800">
-                  <span class="font-bold text-slate-200">Expected Total Maturity:</span>
-                  <span id="lump-total" class="font-heading font-black text-2xl text-sky-300">₹15,52,924</span>
-                </div>
-              </div>
-
-              <div class="w-48 h-48 mx-auto relative pt-2">
-                <canvas id="lump-chart"></canvas>
-              </div>
-
-              <button class="open-consultation-modal w-full py-3.5 rounded-xl btn-shimmer text-white font-extrabold text-xs shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2" data-service="Mutual Fund / S.I.P">
-                <i class="fa-solid fa-calendar-check text-base"></i>
-                <span>Deploy Lumpsum With Kevin Shah</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CALCULATOR 3: HUMAN LIFE VALUE (TERM COVER) -->
-        <div id="hlv-calc" class="calc-panel hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div class="lg:col-span-7 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-6">
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Annual Income (₹)</label>
-                  <span id="hlv-income-val" class="font-heading font-black text-blue-600 text-lg sm:text-xl">₹12,00,000</span>
-                </div>
-                <input type="range" id="hlv-income" min="300000" max="10000000" step="100000" value="1200000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-                  <span>₹3 Lakh</span>
-                  <span>₹50 Lakh</span>
-                  <span>₹1 Crore</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Current Age (Years)</label>
-                  <span id="hlv-age-val" class="font-heading font-black text-sky-600 text-lg sm:text-xl">32 Years</span>
-                </div>
-                <input type="range" id="hlv-age" min="18" max="60" step="1" value="32" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Existing Loans & Liabilities (₹)</label>
-                  <span id="hlv-loans-val" class="font-heading font-black text-indigo-600 text-lg sm:text-xl">₹30,00,000</span>
-                </div>
-                <input type="range" id="hlv-loans" min="0" max="20000000" step="500000" value="3000000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 bg-gradient-to-br from-brand-navy to-slate-900 text-white p-7 sm:p-9 rounded-3xl border border-blue-900 shadow-2xl space-y-6">
-              <h3 class="font-heading font-extrabold text-lg text-white border-b border-slate-800 pb-3">Recommended Term Cover</h3>
-              
-              <div class="space-y-4 text-xs sm:text-sm">
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Income Replacement Cover (15x):</span>
-                  <span id="hlv-income-rep" class="font-bold text-white text-base">₹1.80 Cr</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Debt & Liability Protection:</span>
-                  <span id="hlv-debt-rep" class="font-bold text-sky-400 text-base">₹30.00 Lakh</span>
-                </div>
-                <div class="flex justify-between items-center pt-3 border-t border-slate-800">
-                  <span class="font-bold text-slate-200">Recommended Sum Assured:</span>
-                  <span id="hlv-total" class="font-heading font-black text-2xl text-sky-300">₹2.10 Cr</span>
-                </div>
-              </div>
-
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Standard financial underwriting recommends minimum 15x to 20x annual income plus outstanding liabilities to safeguard family dependents.
-              </p>
-
-              <button class="open-consultation-modal w-full py-3.5 rounded-xl btn-shimmer text-white font-extrabold text-xs shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2" data-service="Term Insurance">
-                <i class="fa-solid fa-calendar-check text-base"></i>
-                <span>Get Term Plan Quotes With Kevin Shah</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CALCULATOR 4: RETIREMENT CORPUS PLANNER -->
-        <div id="retire-calc" class="calc-panel hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div class="lg:col-span-7 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-6">
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Current Monthly Living Expenses (₹)</label>
-                  <span id="retire-exp-val" class="font-heading font-black text-blue-600 text-lg sm:text-xl">₹50,000</span>
-                </div>
-                <input type="range" id="retire-exp" min="15000" max="500000" step="5000" value="50000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-              </div>
-
-              <div class="grid grid-cols-2 gap-4">
-                <div>
-                  <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider block mb-1">Current Age</label>
-                  <input type="number" id="retire-curr-age" value="30" min="18" max="70" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800">
-                </div>
-                <div>
-                  <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider block mb-1">Retirement Age</label>
-                  <input type="number" id="retire-target-age" value="60" min="40" max="80" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800">
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2">
-                  <label class="text-xs sm:text-sm font-extrabold text-slate-700 uppercase tracking-wider">Assumed Inflation Rate (% p.a.)</label>
-                  <span id="retire-inf-val" class="font-heading font-black text-indigo-600 text-lg sm:text-xl">6%</span>
-                </div>
-                <input type="range" id="retire-inf" min="4" max="10" step="0.5" value="6" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 bg-gradient-to-br from-brand-navy to-slate-900 text-white p-7 sm:p-9 rounded-3xl border border-blue-900 shadow-2xl space-y-6">
-              <h3 class="font-heading font-extrabold text-lg text-white border-b border-slate-800 pb-3">Inflation-Adjusted Target Corpus</h3>
-              
-              <div class="space-y-4 text-xs sm:text-sm">
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Monthly Expense at Age 60:</span>
-                  <span id="retire-future-exp" class="font-bold text-white text-base">₹2.87 Lakh/mo</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-slate-400">Years to Accumulate:</span>
-                  <span id="retire-accum-years" class="font-bold text-sky-400 text-base">30 Years</span>
-                </div>
-                <div class="flex justify-between items-center pt-3 border-t border-slate-800">
-                  <span class="font-bold text-slate-200">Required Target Corpus:</span>
-                  <span id="retire-total" class="font-heading font-black text-2xl text-sky-300">₹6.89 Cr</span>
-                </div>
-              </div>
-
-              <button class="open-consultation-modal w-full py-3.5 rounded-xl btn-shimmer text-white font-extrabold text-xs shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2" data-service="Retirement Planning">
-                <i class="fa-solid fa-calendar-check text-base"></i>
-                <span>Build Retirement Roadmap</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
   <!-- CTA CALLOUT -->
   <!-- ============================================================ -->
   <section class="py-16 bg-gradient-to-r from-slate-950 via-brand-navy to-slate-950 text-white border-t border-blue-900/40">
@@ -1110,7 +778,7 @@
   </div>
 
   <!-- CONSULTATION MODAL -->
-  <div id="consultation-modal" class="modal-overlay fixed inset-0 z-[60] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="consultation-modal" class="modal-overlay fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-box bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative max-h-[90vh] overflow-y-auto">
       <button class="close-consultation-modal absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center transition">
         <i class="fa-solid fa-xmark text-lg"></i>

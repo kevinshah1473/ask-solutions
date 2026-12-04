@@ -201,67 +201,18 @@ function initCalculators() {
     // Handle URL hash on load (e.g., #sip-calc, #hlv-calc, #retire-calc, #lump-calc)
     if (window.location.hash) {
       const hashId = window.location.hash.replace('#', '');
-      const calcModal = document.getElementById('product-calculators');
-      if (calcModal && (hashId === 'product-calculators' || document.querySelector(`.calc-tab-btn[data-tab="${hashId}"], .calc-tab-btn[data-target="${hashId}"]`))) {
-        setTimeout(() => window.scrollToCalculator(hashId === 'product-calculators' ? 'sip-calc' : hashId), 120);
-      } else {
-        const matchingBtn = document.querySelector(`.calc-tab-btn[data-tab="${hashId}"], .calc-tab-btn[data-target="${hashId}"]`);
-        if (matchingBtn) {
-          setTimeout(() => matchingBtn.click(), 120);
-        }
+      const matchingBtn = document.querySelector(`.calc-tab-btn[data-tab="${hashId}"], .calc-tab-btn[data-target="${hashId}"]`);
+      if (matchingBtn) {
+        setTimeout(() => matchingBtn.click(), 120);
       }
     }
   }
-
-  // Init on-demand Calculator Modal (Products page)
-  initCalculatorModal();
 
   // Setup all 4 calculators
   setupSIPCalculator();
   setupLumpsumCalculator();
   setupTermCoverCalculator();
   setupRetirementCalculator();
-}
-
-function initCalculatorModal() {
-  const calcModal = document.getElementById('product-calculators');
-  if (!calcModal) return;
-
-  const closeBtn = document.getElementById('close-product-calculators');
-
-  window.closeCalculatorModal = function() {
-    calcModal.classList.remove('opacity-100');
-    calcModal.classList.add('opacity-0');
-    setTimeout(() => {
-      calcModal.classList.add('hidden');
-      const consultModal = document.getElementById('consultation-modal');
-      if (!consultModal || consultModal.classList.contains('hidden')) {
-        document.body.classList.remove('overflow-hidden');
-      }
-    }, 250);
-  };
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.closeCalculatorModal();
-    });
-  }
-
-  calcModal.addEventListener('click', (e) => {
-    if (e.target === calcModal || e.target.parentElement === calcModal) {
-      window.closeCalculatorModal();
-    }
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !calcModal.classList.contains('hidden')) {
-      const consultModal = document.getElementById('consultation-modal');
-      if (!consultModal || consultModal.classList.contains('hidden')) {
-        window.closeCalculatorModal();
-      }
-    }
-  });
 }
 
 // 1. SIP CALCULATOR
@@ -581,10 +532,7 @@ function initModals() {
     }
     setTimeout(() => {
       modalOverlay.classList.add('hidden');
-      const calcModal = document.getElementById('product-calculators');
-      if (!calcModal || calcModal.classList.contains('hidden')) {
-        document.body.classList.remove('overflow-hidden');
-      }
+      document.body.classList.remove('overflow-hidden');
     }, 250);
   };
 
@@ -896,18 +844,7 @@ function initButtonRipples() {
 window.scrollToCalculator = function(tabId) {
   const calcSection = document.getElementById('product-calculators') || document.getElementById('calculators');
   if (calcSection) {
-    if (calcSection.id === 'product-calculators' && calcSection.classList.contains('fixed')) {
-      calcSection.classList.remove('hidden');
-      calcSection.scrollTop = 0;
-      requestAnimationFrame(() => {
-        calcSection.classList.remove('opacity-0');
-        calcSection.classList.add('opacity-100');
-      });
-      document.body.classList.add('overflow-hidden');
-    } else {
-      calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
+    calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (tabId) {
       let targets = [tabId];
       if (tabId === 'hlv-calc' || tabId === 'term-calc') targets = ['hlv-calc', 'term-calc'];
@@ -918,17 +855,8 @@ window.scrollToCalculator = function(tabId) {
       const selector = targets.map(t => `.calc-tab-btn[data-tab="${t}"], .calc-tab-btn[data-target="${t}"]`).join(', ');
       const tabBtn = document.querySelector(selector);
       if (tabBtn) {
-        setTimeout(() => {
-          tabBtn.click();
-          if (sipChartInstance) sipChartInstance.resize();
-          if (lumpsumChartInstance) lumpsumChartInstance.resize();
-        }, 80);
+        setTimeout(() => tabBtn.click(), 180);
       }
-    } else {
-      setTimeout(() => {
-        if (sipChartInstance) sipChartInstance.resize();
-        if (lumpsumChartInstance) lumpsumChartInstance.resize();
-      }, 80);
     }
   } else {
     window.location.href = tabId ? `calculators.html#${tabId}` : 'calculators.html';
